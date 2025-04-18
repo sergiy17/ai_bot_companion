@@ -2,7 +2,7 @@
 
 <p>Select personality traits for your companion:</p>
 
-<%= form_with model: @companion, local: true do |form| %>
+<%= form_with model: @companion, url: companion_path, local: true do |form| %>
   <% if @companion.errors.any? %>
     <div style="color: red;">
       <h2><%= pluralize(@companion.errors.count, "error") %> prohibited this companion from being saved:</h2>

@@ -12,7 +12,9 @@ class ChatsController < ApplicationController
     @companion = current_user.companion
     @message = @companion.messages.build(message_params.merge(is_user: true))
     if @message.save
-      bot_response = OpenaiService.new(@companion).generate_response(@message.content)
+      user_message = @message.content.to_s
+      Rails.logger.info("User message: #{user_message}")
+      bot_response = GoogleAiService.new(@companion).generate_response(user_message)
       @companion.messages.create!(content: bot_response, is_user: false)
       redirect_to chat_path, notice: 'Message sent!'
     else
