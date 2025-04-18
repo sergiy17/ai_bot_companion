@@ -1,0 +1,28 @@
+<h1>Chat with Your AI Companion</h1>
+
+<% if flash[:notice] %>
+  <p style="color: green;"><%= flash[:notice] %></p>
+<% end %>
+<% if flash[:alert] %>
+  <p style="color: red;"><%= flash[:alert] %></p>
+<% end %>
+
+<% if @messages.any? %>
+  <h2>Conversation</h2>
+  <div style="border: 1px solid #ccc; padding: 10px; max-height: 400px; overflow-y: scroll;">
+    <% @messages.each do |msg| %>
+      <p><strong><%= msg.is_user ? 'You' : 'Companion' %>:</strong> <%= msg.content %></p>
+      <hr>
+    <% end %>
+  </div>
+<% else %>
+  <p>Start the conversation!</p>
+<% end %>
+
+<%= form_with model: @message, url: chat_path, local: true do |form| %>
+  <div>
+    <%= form.label :content, 'Your Message' %>
+    <%= form.text_area :content, placeholder: 'Type your message...', rows: 4, cols: 50 %>
+  </div>
+  <%= form.submit 'Send Message' %>
+<% end %>

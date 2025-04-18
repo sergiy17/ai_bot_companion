@@ -1,0 +1,29 @@
+<h1>Create Your AI Companion</h1>
+
+<p>Select personality traits for your companion:</p>
+
+<%= form_with model: @companion, local: true do |form| %>
+  <% if @companion.errors.any? %>
+    <div style="color: red;">
+      <h2><%= pluralize(@companion.errors.count, "error") %> prohibited this companion from being saved:</h2>
+      <ul>
+        <% @companion.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <% @personality_traits.each do |trait, description| %>
+      <div>
+        <%= form.check_box :personality_traits, { multiple: true }, trait, nil %>
+        <%= form.label "personality_traits_#{trait}", "#{trait.capitalize} - #{description}" %>
+      </div>
+    <% end %>
+  </div>
+
+  <div>
+    <%= form.submit 'Create Companion' %>
+  </div>
+<% end %>
