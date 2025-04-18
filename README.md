@@ -1,24 +1,20 @@
-# README
+# AI bot companion
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+AI bot that is tuned to be you companion. You also have a prompt that will help you creating the bot with the temperament you wish.
 
-Things you may want to cover:
+<details>
+  <summary>Project setup</summary>
 
-* Ruby version
+1. Clone the repo with `git clone git@github.com:sergiy17/ai_bot_companion.git`
+2. `bundle && rails db:setup && rails s`
+</details>
 
-* System dependencies
+<details>
+  <summary>Video example of the functionality</summary>
 
-* Configuration
 
-* Database creation
+https://github.com/user-attachments/assets/3b09d07b-7eb5-4855-a7d4-0a809e4543e1
 
-* Database initialization
 
-* How to run the test suite
 
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+</details>
