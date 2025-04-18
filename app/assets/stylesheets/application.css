@@ -1,35 +1,40 @@
-body {
-    font-family: Arial, sans-serif;
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 20px;
-}
+/*body {*/
+/*    font-family: Arial, sans-serif;*/
+/*    max-width: 800px;*/
+/*    margin: 0 auto;*/
+/*    padding: 20px;*/
+/*}*/
 
-h1 {
-    text-align: center;
-}
+/*h1 {*/
+/*    text-align: center;*/
+/*}*/
 
-textarea {
-    width: 100%;
-    margin-bottom: 10px;
-}
+/*textarea {*/
+/*    width: 100%;*/
+/*    margin-bottom: 10px;*/
+/*}*/
 
-button, input[type="submit"] {
-    padding: 10px 20px;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    cursor: pointer;
-}
+/*button, input[type="submit"] {*/
+/*    padding: 10px 20px;*/
+/*    background-color: #007bff;*/
+/*    color: white;*/
+/*    border: none;*/
+/*    cursor: pointer;*/
+/*}*/
 
-button:hover, input[type="submit"]:hover {
-    background-color: #0056b3;
-}
+/*button:hover, input[type="submit"]:hover {*/
+/*    background-color: #0056b3;*/
+/*}*/
 
-p {
-    margin: 5px 0;
-}
+/*p {*/
+/*    margin: 5px 0;*/
+/*}*/
 
-div.checkbox {
-    margin: 10px 0;
+/*div.checkbox {*/
+/*    margin: 10px 0;*/
+/*}*/
+
+.chat-bubble {
+    max-width: 70%;
+    margin-bottom: 0.5rem;
 }

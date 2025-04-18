@@ -1,29 +1,36 @@
-<h1>Create Your AI Companion</h1>
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="card-title text-center mb-4">Create Your AI Companion</h2>
 
-<p>Select personality traits for your companion:</p>
+          <%= form_with model: @companion, url: companion_path, html: { class: "mb-3" } do |f| %>
+            <div class="mb-3">
+              <%= f.label :personality_traits, "Personality Traits", class: "form-label" %>
+              <%= f.text_area :personality_traits, placeholder: "e.g., Funny, witty, supportive", class: "form-control", rows: 4, required: true %>
+              <small class="form-text text-muted">Describe your companion's personality.</small>
+              <ul class="list-unstyled mt-2">
+                <li><small class="text-muted">Funny - Loves to make you laugh</small></li>
+                <li><small class="text-muted">Empathetic - Always there to listen</small></li>
+                <li><small class="text-muted">Adventurous - Excited about exploring</small></li>
+              </ul>
+            </div>
 
-<%= form_with model: @companion, url: companion_path, local: true do |form| %>
-  <% if @companion.errors.any? %>
-    <div style="color: red;">
-      <h2><%= pluralize(@companion.errors.count, "error") %> prohibited this companion from being saved:</h2>
-      <ul>
-        <% @companion.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+            <% if @companion.errors.any? %>
+              <div class="alert alert-danger" role="alert">
+                <% @companion.errors.full_messages.each do |message| %>
+                  <p class="mb-0"><%= message %></p>
+                <% end %>
+              </div>
+            <% end %>
 
-  <div>
-    <% @personality_traits.each do |trait, description| %>
-      <div>
-        <%= form.check_box :personality_traits, { multiple: true }, trait, nil %>
-        <%= form.label "personality_traits_#{trait}", "#{trait.capitalize} - #{description}" %>
+            <div>
+              <%= f.submit "Create Companion", class: "btn btn-primary w-100" %>
+            </div>
+          <% end %>
+        </div>
       </div>
-    <% end %>
+    </div>
   </div>
-
-  <div>
-    <%= form.submit 'Create Companion' %>
-  </div>
-<% end %>
+</div>

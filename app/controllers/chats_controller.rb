@@ -1,35 +1,49 @@
 class ChatsController < ApplicationController
   before_action :authenticate_user!
-  before_action :ensure_companion_exists
+  before_action :set_companion_and_message, only: [:create]
 
   def index
     @companion = current_user.companion
-    @messages = @companion.messages.order(created_at: :asc)
-    @message = @companion.messages.build
+    @messages = @companion ? @companion.messages.order(created_at: :asc) : []
+    @message = Message.new
   end
 
   def create
-    @companion = current_user.companion
-    @message = @companion.messages.build(message_params.merge(is_user: true))
     if @message.save
-      user_message = @message.content.to_s
-      Rails.logger.info("User message: #{user_message}")
-      bot_response = GoogleAiService.new(@companion).generate_response(user_message)
-      @companion.messages.create!(content: bot_response, is_user: false)
-      redirect_to chat_path, notice: 'Message sent!'
+      response = GoogleAiService.new(@message.content, build_personality_prompt).call
+      if response[:success]
+        @companion.messages.create(content: response[:message], is_user: false)
+      else
+        @message.destroy
+        flash[:alert] = "Failed to get a response from the AI. Please try again."
+      end
     else
-      @messages = @companion.messages.order(created_at: :asc)
-      render :index, status: :unprocessable_entity
+      flash[:alert] = "Message cannot be blank."
     end
+    redirect_to chat_path
   end
 
   private
+
+  def set_companion_and_message
+    @companion = current_user.companion
+    unless @companion
+      flash[:alert] = "Please create a companion first."
+      redirect_to new_companion_path and return
+    end
+    @message = @companion.messages.build(message_params.merge(is_user: true))
+  end
 
   def message_params
     params.require(:message).permit(:content)
   end
 
-  def ensure_companion_exists
-    redirect_to new_companion_path, alert: 'Please create a companion first!' unless current_user.companion
+  def build_personality_prompt
+    traits = @companion.personality_traits&.strip
+    if traits.blank?
+      "You are a friendly AI companion who responds in a warm, conversational tone."
+    else
+      "You are an AI companion with the following personality traits: #{traits}. Respond in a way that reflects these traits."
+    end
   end
 end

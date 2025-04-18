@@ -1,28 +1,54 @@
-<h1>Chat with Your AI Companion</h1>
+<div class="container my-4">
+  <div class="card shadow-sm" style="height: 80vh; display: flex; flex-direction: column;">
+    <!-- Header -->
+    <div class="card-header bg-primary text-white">
+      <h1 class="h4 mb-0">Chat with Your Companion</h1>
+    </div>
 
-<% if flash[:notice] %>
-  <p style="color: green;"><%= flash[:notice] %></p>
-<% end %>
-<% if flash[:alert] %>
-  <p style="color: red;"><%= flash[:alert] %></p>
-<% end %>
-
-<% if @messages.any? %>
-  <h2>Conversation</h2>
-  <div style="border: 1px solid #ccc; padding: 10px; max-height: 400px; overflow-y: scroll;">
-    <% @messages.each do |msg| %>
-      <p><strong><%= msg.is_user ? 'You' : 'Companion' %>:</strong> <%= msg.content %></p>
-      <hr>
+    <!-- Notices/Alerts -->
+    <% if notice %>
+      <div class="alert alert-success mt-3 mx-3" role="alert"><%= notice %></div>
     <% end %>
-  </div>
-<% else %>
-  <p>Start the conversation!</p>
-<% end %>
+    <% if alert %>
+      <div class="alert alert-danger mt-3 mx-3" role="alert"><%= alert %></div>
+    <% end %>
 
-<%= form_with model: @message, url: chat_path, local: true do |form| %>
-  <div>
-    <%= form.label :content, 'Your Message' %>
-    <%= form.text_area :content, placeholder: 'Type your message...', rows: 4, cols: 50 %>
+    <!-- Messages -->
+    <div class="card-body flex-grow-1 overflow-auto p-3">
+      <% if @messages.any? %>
+        <% @messages.each do |msg| %>
+          <div class="d-flex <%= msg.is_user ? 'justify-content-end' : 'justify-content-start' %>">
+            <div class="chat-bubble <%= msg.is_user ? 'bg-primary text-white' : 'bg-light text-dark border' %> rounded p-2">
+              <p class="mb-1"><%= msg.content %></p>
+              <small class="text-muted"><%= msg.created_at.strftime("%H:%M") %></small>
+            </div>
+          </div>
+        <% end %>
+      <% else %>
+        <p class="text-center text-muted">Start the conversation!</p>
+      <% end %>
+    </div>
+
+    <!-- Input Form -->
+    <div class="card-footer bg-light">
+      <%= form_with model: @message, url: chat_path, id: "chat-form", class: "d-flex gap-2" do |form| %>
+        <%= form.text_area :content, placeholder: "Type your message...", required: true, class: "form-control flex-grow-1", rows: 2 %>
+        <%= form.submit "Send", id: "submit-btn", class: "btn btn-primary" %>
+      <% end %>
+    </div>
   </div>
-  <%= form.submit 'Send Message' %>
-<% end %>
+</div>
+
+<script>
+    document.getElementById("chat-form").addEventListener("submit", function () {
+        const submitBtn = document.getElementById("submit-btn");
+        submitBtn.disabled = true;
+        setTimeout(() => {
+            submitBtn.disabled = false;
+        }, 2000);
+    });
+
+    // Auto-scroll to the latest message
+    const messagesDiv = document.querySelector(".card-body");
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+</script>
